@@ -1,0 +1,182 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Application</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+        }
+
+        .quiz-container {
+            background: white;
+            color: black;
+            width: 500px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2575fc;
+        }
+
+        .option {
+            display: block;
+            margin: 10px 0;
+            padding: 10px;
+            background: #f2f2f2;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            background: #d9e6ff;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            background: #2575fc;
+            color: white;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1a5ad7;
+        }
+
+        #result {
+            text-align: center;
+            font-size: 22px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h1>🧠 Quiz Application</h1>
+
+    <div id="quiz">
+        <h3 id="question"></h3>
+
+        <label class="option">
+            <input type="radio" name="answer" value="A"> <span id="opA"></span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="answer" value="B"> <span id="opB"></span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="answer" value="C"> <span id="opC"></span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="answer" value="D"> <span id="opD"></span>
+        </label>
+
+        <button onclick="nextQuestion()">Next</button>
+    </div>
+
+    <div id="result"></div>
+</div>
+
+<script>
+const questions = [
+{
+    question: "What is the capital of India?",
+    options: ["Mumbai", "Delhi", "Chennai", "Kolkata"],
+    answer: "B"
+},
+{
+    question: "Which language is used for Python programming?",
+    options: ["Java", "C++", "Python", "HTML"],
+    answer: "C"
+},
+{
+    question: "Who is known as the Father of Computers?",
+    options: ["Charles Babbage", "Newton", "Einstein", "Edison"],
+    answer: "A"
+},
+{
+    question: "Which planet is known as the Red Planet?",
+    options: ["Earth", "Mars", "Venus", "Jupiter"],
+    answer: "B"
+},
+{
+    question: "How many continents are there in the world?",
+    options: ["5", "6", "7", "8"],
+    answer: "C"
+}
+];
+
+let current = 0;
+let score = 0;
+
+function loadQuestion() {
+    document.getElementById("question").innerText =
+        questions[current].question;
+
+    document.getElementById("opA").innerText =
+        questions[current].options[0];
+
+    document.getElementById("opB").innerText =
+        questions[current].options[1];
+
+    document.getElementById("opC").innerText =
+        questions[current].options[2];
+
+    document.getElementById("opD").innerText =
+        questions[current].options[3];
+
+    document.querySelectorAll("input[name='answer']")
+        .forEach(r => r.checked = false);
+}
+
+function nextQuestion() {
+    let selected = document.querySelector(
+        "input[name='answer']:checked"
+    );
+
+    if(selected) {
+        if(selected.value === questions[current].answer) {
+            score++;
+        }
+    }
+
+    current++;
+
+    if(current < questions.length) {
+        loadQuestion();
+    } else {
+        document.getElementById("quiz").style.display = "none";
+
+        let percentage =
+            (score / questions.length) * 100;
+
+        document.getElementById("result").innerHTML =
+            `🎉 Quiz Completed!<br>
+             Score: ${score}/${questions.length}<br>
+             Percentage: ${percentage}%`;
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
+
